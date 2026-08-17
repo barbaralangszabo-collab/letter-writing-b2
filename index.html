@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Letter writing B2</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#f2ece0;   
+  --ink:#1a1a1a;     
+  --gold:#c5a059;    
+  --soft:#e4dccb;    
+  --border:#d4c8b0;
+  --accent:#4a3b22;  
+  --card-bg:#f9f6f0;
+  --danger:#a32a2a;
+  --success:#2d5a27;
+}
+*{box-sizing:border-box;}
+body{font-family:Inter,sans-serif;background:var(--paper);margin:0;color:var(--ink);}
+
+.hero{max-width:1100px;margin:0 auto;padding:0 20px; text-align: center;}
+.hero img{width:100%; max-height:350px; object-fit:contain; border-radius:12px;}
+
+.title-container {
+    max-width: 500px;
+    margin: 10px auto 20px;
+    background: var(--ink);
+    color: var(--gold);
+    padding: 15px 30px;
+    border-radius: 4px;
+    border-bottom: 3px solid var(--gold);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 10;
+}
+.title-container h1 {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+main{max-width:1650px;margin:20px auto 40px;padding:0 20px;display:grid;grid-template-columns:320px 1fr 300px;gap:24px;}
+@media(max-width:1200px){main{grid-template-columns:1fr;}}
+
+.card{background:var(--card-bg);border-radius:12px;padding:20px;border:1px solid var(--border);box-shadow:0 4px 15px rgba(0,0,0,0.05);margin-bottom:20px;overflow:hidden;}
+.aim-card { border-left: 5px solid var(--ink); background: #eee8db; }
+h2{margin-top:0;color:var(--accent);font-size:0.9rem;border-bottom:1px solid var(--border);padding-bottom:8px;text-transform:uppercase;letter-spacing:1.5px;}
+
+details{margin-bottom:12px;background:white;border-radius:8px;border:1px solid var(--border);}
+summary{padding:14px;font-weight:700;cursor:pointer;background:var(--soft); font-size: 1.1rem;}
+details ul{padding:12px 18px;font-size:1rem;line-height:1.6; list-style-type: '→ ';}
+
+#styleSelect, #taskSelect {
+    width:100%;
+    padding:15px;
+    font-size:1.1rem;
+    font-weight:600;
+    border-radius:8px;
+    border:1px solid var(--border);
+    background: white;
+}
+.config-bar{display:grid;grid-template-columns:1fr 1fr;gap:16px; margin-bottom: 20px;}
+
+.task-display-area{background:#fffdf9;border-left:4px solid var(--gold);padding:18px;border-radius:8px;line-height:1.7;font-size:1.1rem;white-space:pre-wrap;}
+.task-display-area b { color: var(--accent); }
+
+textarea{width:100%;min-height:650px;padding:35px;font-size:1.2rem;font-family:Georgia,serif;line-height:1.8;border-radius:8px;border:1px solid var(--border);resize:vertical; background: #fff; transition: 0.3s; outline: none;}
+
+.glow-active { box-shadow: 0 0 25px rgba(197, 160, 89, 0.6); border-color: var(--gold); }
+
+.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;font-size:0.9rem;}
+.time-box{background:var(--ink);color:white;padding:6px 14px;border-radius:4px;font-weight:700;font-family:monospace;}
+.word-box{font-weight:700;color:var(--ink);display:flex;gap:10px;align-items:center;}
+.count-perfect { color: #856404; background: #fff3cd; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--gold); } 
+.count-over { color: #721c24; background: #f8d7da; padding: 2px 8px; border-radius: 4px; } 
+
+.btn-action{background:var(--ink);color:var(--gold);border:1px solid var(--gold);padding:10px 20px;border-radius:4px;font-weight:700;cursor:pointer;font-size:0.85rem;transition: 0.3s;}
+.btn-action:hover{background:var(--gold);color:var(--ink);}
+.btn-save{background:var(--gold); color:var(--ink); border: none;}
+.btn-clear{background:transparent; color:var(--danger); border: 1px solid var(--danger);}
+.btn-clear:hover{background:var(--danger); color:white;}
+
+.phrase-chip{padding:12px;margin:8px 0;background:white;border-left:4px solid var(--gold);cursor:pointer;font-size:1rem;border-radius:4px; transition: 0.2s; user-select: none;}
+.phrase-chip:hover{background: var(--soft); transform: translateX(5px);}
+
+.encouragement-area {
+    text-align: center;
+    padding: 30px 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--accent);
+    font-style: italic;
+    opacity: 0.9;
+}
+
+.checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+.checklist-item input {
+    accent-color: var(--success);
+    width: 18px;
+    height: 18px;
+}
+
+footer{text-align:center;font-size:0.8rem;color:var(--accent);opacity:0.6;margin:20px 0 30px;}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+  <img src="letter.png" alt="Elegant fountain pen writing on parchment">
+</section>
+
+<div class="title-container">
+    <h1>Letter writing B2</h1>
+</div>
+
+<main>
+<aside>
+<div class="card aim-card">
+<h2>Core Objectives</h2>
+<div style="padding: 10px; font-size: 1rem; line-height: 1.5;">
+This studio helps students practise writing letters and emails at <b>B2</b> level. The aim is to build confidence with a wider range of vocabulary, varied linking words, and the right tone for formal and informal messages.
+</div>
+<details style="margin-top: 15px;">
+<summary style="font-size: 0.95rem; padding: 10px; background: var(--border);">Operating Guide</summary>
+<ul style="padding: 12px 18px; font-size: 0.9rem; line-height: 1.5; margin: 0; background: white; list-style-type: decimal;">
+<li><b>Select Register:</b> Choose between Formal or Informal modes to update the task list and phrase bank.</li>
+<li><b>Choose Task:</b> Pick a scenario from the dropdown to display the writing prompt.</li>
+<li><b>Use Phrases:</b> Click any phrase in the bank on the right; it will be added exactly where your cursor is.</li>
+<li><b>Watch the Word Count:</b> Keep an eye on the live word count (Target: 140–190) and the built-in timer.</li>
+<li><b>Final Check:</b> Complete the checklist before downloading your work as a .txt file.</li>
+</ul>
+</details>
+</div>
+
+<div class="card">
+<h2>B2 Key Points</h2>
+<details open>
+<summary>Formal Letters</summary>
+<ul>
+<li>State your purpose clearly in the opening paragraph</li>
+<li>Use a <b>Formal</b> style (avoid contractions)</li>
+<li>Keep an objective, professional tone</li>
+<li>Organise ideas into clear paragraphs with good linking</li>
+<li>Use a suitable ending (Yours sincerely/faithfully)</li>
+</ul>
+</details>
+
+<details>
+<summary>Informal Letters</summary>
+<ul>
+<li>Open in a warm, natural way</li>
+<li>Use an <b>Informal</b> style (contractions are fine)</li>
+<li>Write in a personal, conversational tone</li>
+<li>Use idiomatic expressions and phrasal verbs naturally</li>
+<li>Finish with a warm, appropriate closing</li>
+</ul>
+</details>
+</div>
+
+<div class="card" id="checklistCard">
+<h2>Review Checklist</h2>
+<div style="padding: 5px;">
+    <label class="checklist-item"><input type="checkbox" class="review-check"> Correct register maintained?</label>
+    <label class="checklist-item"><input type="checkbox" class="review-check"> Word count (140-190)?</label>
+    <label class="checklist-item"><input type="checkbox" class="review-check"> Range of linking words used?</label>
+    <label class="checklist-item"><input type="checkbox" class="review-check"> No spelling or basic grammar errors?</label>
+    <label class="checklist-item"><input type="checkbox" class="review-check"> Suitable opening/closing used?</label>
+</div>
+</div>
+</aside>
+
+<div>
+<div class="card">
+<h2>Select the register</h2>
+<div class="config-bar">
+<select id="styleSelect" onchange="loadUI()">
+<option value="formal">Formal</option>
+<option value="informal">Informal</option>
+</select>
+<select id="taskSelect" onchange="updateTask()"></select>
+</div>
+
+<h2>Writing Task</h2>
+<div id="taskBox" class="task-display-area"></div>
+</div>
+
+<div class="card">
+<div class="controls">
+<div>
+<span class="time-box" id="time">00:00</span>
+<button class="btn-action" onclick="toggleTimer()" id="timerBtn">START</button>
+<button class="btn-action" onclick="resetTimer()">RESET</button>
+</div>
+<div class="word-box">
+Words: <span id="wordCount">0</span>
+<button class="btn-action btn-clear" onclick="clearEditor()">CLEAR TEXT</button>
+<button class="btn-action btn-save" onclick="downloadFile()">DOWNLOAD TXT</button>
+</div>
+</div>
+<textarea id="editor" oninput="updateWordCount()" placeholder="Start writing your letter..."></textarea>
+</div>
+
+<div class="encouragement-area">
+    "Precise, well-chosen words carry the strongest ideas."
+</div>
+
+</div>
+
+<aside>
+<div class="card">
+<h2>B2 Phrase Bank</h2>
+<div id="phraseCategories"></div>
+</div>
+</aside>
+</main>
+
+<script>
+/* Task and Phrase data updated for B2 level, British English */
+const tasks = {
+formal: [
+["1. Job Application",`Write a letter in 140-190 words in an appropriate style.\n\n<b>The Scenario:</b> You see an advertisement for a summer job at a local visitor centre. They are looking for someone who is reliable and enjoys working with the public.\n\n<b>Task:</b> Write a letter to the manager explaining why you are suitable for the job, what relevant experience you have, and when you are available to start.`],
+["2. Complaint",`Write a letter in 140-190 words in an appropriate style.\n\n<b>The Scenario:</b> You booked a weekend course at a local college, but it was cancelled at short notice without a proper explanation.\n\n<b>Task:</b> Write a letter to the course organiser explaining your disappointment. Ask for a refund and suggest how this could be handled better in future.`],
+["3. To the Editor",`Write a letter in 140-190 words in an appropriate style.\n\n<b>The Scenario:</b> A local newspaper published an article claiming that young people are not interested in protecting the environment.\n\n<b>Task:</b> Write a letter to the editor responding to the article. Give reasons why you disagree and provide an example that supports your view.`],
+["4. Reference",`Write a letter in 140-190 words in an appropriate style.\n\n<b>The Scenario:</b> A colleague you have worked with is applying for a new role and has asked you to provide a reference.\n\n<b>Task:</b> Write a letter to the hiring manager describing your colleague's main strengths, how they work with others, and why they would suit the role.`],
+["5. Product Complaint",`Write a letter in 140-190 words in an appropriate style.\n\n<b>The Scenario:</b> You bought a laptop online for your studies, but it developed a fault after two weeks and customer support has been unhelpful.\n\n<b>Task:</b> Write a letter to the company describing the problem, the steps you have already taken, and what you expect them to do next.`],
+["6. Funding Request",`Write a letter in 140-190 words in an appropriate style.\n\n<b>The Scenario:</b> You are part of a local youth club that needs funding to repair its building. A charitable trust offers grants for community projects.\n\n<b>Task:</b> Write a letter to the trust asking about the application process and explaining why the repairs matter to your community.`],
+["7. Resignation",`Write a letter in 140-190 words in an appropriate style.\n\n<b>The Scenario:</b> You are leaving your current part-time job to focus on your studies, but you want to remain on good terms with your employer.\n\n<b>Task:</b> Write a resignation letter stating your last working day, thanking your employer for the experience, and offering to help train your replacement.`],
+["8. Apology",`Write a letter in 140-190 words in an appropriate style.\n\n<b>The Scenario:</b> Your company delivered the wrong order to a client for an important event, causing them considerable inconvenience.\n\n<b>Task:</b> Write a letter of apology to the client explaining what went wrong, the steps you are taking to prevent it happening again, and a gesture of goodwill you can offer.`],
+["9. Invitation",`Write a letter in 140-190 words in an appropriate style.\n\n<b>The Scenario:</b> Your college society is holding a talk on careers in technology and would like a local entrepreneur to speak.\n\n<b>Task:</b> Write a formal invitation explaining the purpose of the event, why their input would benefit students, and the date, time, and venue.`],
+["10. Save the Park",`Write a letter in 140-190 words in an appropriate style.\n\n<b>The Scenario:</b> The local council has proposed replacing a well-used community park with a retail development.\n\n<b>Task:</b> Write a letter to the council outlining why the park matters to residents and suggesting an alternative site for the development.`]
+],
+informal: [
+["1. Advice for a Friend",`Write a letter in 140-190 words in an appropriate style.\n\n<b>The Scenario:</b> Your friend Mark is moving to your city next month for a new job and is a little anxious about settling in.\n\n<b>Task:</b> Write an email to Mark giving him tips on the best areas to live, suggesting a way to meet people, and offering to help him move in.`],
+["2. Travel Recommendation",`Write a letter in 140-190 words in an appropriate style.\n\n<b>The Scenario:</b> A cousin is planning a trip to a country you visited last year and wants to see somewhere off the usual tourist trail.\n\n<b>Task:</b> Write a letter recommending a couple of places that aren't in most guidebooks. Explain what makes them special and what local food is worth trying.`],
+["3. Catching Up",`Write a letter in 140-190 words in an appropriate style.\n\n<b>The Scenario:</b> You haven't spoken to your best friend in six months because you've been travelling during a gap year.\n\n<b>Task:</b> Write an email catching them up on your travels. Describe a challenging moment you faced and how you dealt with it, and ask how things are going back home.`],
+["4. Thank You",`Write a letter in 140-190 words in an appropriate style.\n\n<b>The Scenario:</b> You recently stayed with an old friend's family in the countryside and had a wonderful time.\n\n<b>Task:</b> Write a letter thanking them for their hospitality, mentioning a particular highlight of the stay, and inviting your friend to visit you in return.`],
+["5. Explaining a Mistake",`Write a letter in 140-190 words in an appropriate style.\n\n<b>The Scenario:</b> You borrowed a friend's camera for a trip, and it was accidentally damaged while you had it.\n\n<b>Task:</b> Write an email explaining what happened, apologising sincerely, offering to cover the cost of repair, and suggesting you meet up to sort things out.`],
+["6. Encouraging a Hobby",`Write a letter in 140-190 words in an appropriate style.\n\n<b>The Scenario:</b> Your younger sister wants to give up her music lessons because she finds them difficult and frustrating.\n\n<b>Task:</b> Write a letter encouraging her to continue. Share an experience of your own with a challenging hobby and suggest a way to make practising more enjoyable.`],
+["7. Birthday Surprise",`Write a letter in 140-190 words in an appropriate style.\n\n<b>The Scenario:</b> You are organising a surprise 21st birthday party for a close friend.\n\n<b>Task:</b> Write an email to a group of friends outlining the plan (date, venue, theme), assigning tasks to different people, and stressing the need for secrecy.`],
+["8. Good News",`Write a letter in 140-190 words in an appropriate style.\n\n<b>The Scenario:</b> Your friend has just messaged you to say they were offered the graduate job they have been hoping for.\n\n<b>Task:</b> Write a congratulatory email. Mention how much effort they've put in, ask about the new role, and suggest celebrating together.`],
+["9. Festival Review",`Write a letter in 140-190 words in an appropriate style.\n\n<b>The Scenario:</b> You and a friend went to a music festival last weekend and had quite different opinions about the headline act.\n\n<b>Task:</b> Write an email reflecting on the weekend. Compare your views on the performances, mention something amusing that happened, and say you'll share some photos.`],
+["10. Pet Sitting",`Write a letter in 140-190 words in an appropriate style.\n\n<b>The Scenario:</b> You need to go away for a week for a family emergency and need someone to look after your dog.\n\n<b>Task:</b> Write an email to a friend who lives nearby explaining the situation, giving details of the dog's routine, and offering something in return for their help.`]
+]
+};
+
+const phrases = {
+formal:{
+"Introductory Purpose":["I am writing in connection with...","The purpose of this letter is to...","I am writing to express my concern regarding...","I would like to raise the issue of...","I am writing in response to...","I am writing on behalf of..."],
+"Logical Sequencing":["Firstly,","Furthermore,","In addition to this,","However,","As a result,","In conclusion,"],
+"Evaluating Impact":["This has had a noticeable impact on...","The consequences of this are clear in...","This has caused considerable inconvenience...","The benefits clearly outweigh the drawbacks...","This situation has proved rather frustrating...","This approach has not been effective..."],
+"Making Recommendations":["I would strongly recommend that...","It would be advisable to...","I would urge you to consider...","One possible solution would be to...","I believe action should be taken to...","I would welcome the chance to discuss..."],
+"Formal Closings":["I look forward to hearing from you.","Thank you for your attention to this matter.","Please do not hesitate to contact me.","I trust this matter will be resolved soon.","Yours sincerely,","Yours faithfully,"]
+},
+informal:{
+"Friendly Openings":["Just a quick note to say...","It's been ages since we last spoke!","I hope you're doing well.","Sorry it's taken me so long to write.","You'll never guess what happened...","Guess what!"],
+"Linking & Changing Topic":["Anyway,","By the way,","On a different note,","That reminds me,","Before I forget,","All in all,"],
+"Giving Advice":["If I were you, I'd...","Why don't you...?","You might want to consider...","It could be worth...","I'd definitely recommend...","Don't forget to..."],
+"Expressing Feelings":["I was over the moon when...","I was really disappointed to hear...","I couldn't believe it when...","I'm really looking forward to...","I can't tell you how relieved I felt...","I was genuinely touched by..."],
+"Warm Closings":["Take care!","Lots of love,","All the best,","Hope to hear from you soon.","Catch up soon!","Speak soon!"]
+}
+};
+
+let seconds=0,timer=null;
+const styleSelect = document.getElementById('styleSelect');
+const taskSelect = document.getElementById('taskSelect');
+const phraseCategories = document.getElementById('phraseCategories');
+const taskBox = document.getElementById('taskBox');
+const editor = document.getElementById('editor');
+const wordCount = document.getElementById('wordCount');
+const timerBtn = document.getElementById('timerBtn');
+const time = document.getElementById('time');
+
+function toggleTimer(){timer?(clearInterval(timer),timer=null,timerBtn.textContent="START"):(timer=setInterval(()=>{seconds++;renderTime();},1000),timerBtn.textContent="STOP");}
+function resetTimer(){timer&&clearInterval(timer);timer=null;seconds=0;renderTime();timerBtn.textContent="START";}
+function renderTime(){time.textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");}
+
+function loadUI(){
+  const style=styleSelect.value;
+  taskSelect.innerHTML=tasks[style].map((t,i)=>`<option value="${i}">${t[0]}</option>`).join("");
+  phraseCategories.innerHTML="";
+  for(const cat in phrases[style]){
+    const d=document.createElement("details");
+    d.innerHTML=`<summary>${cat}</summary>`+
+      phrases[style][cat].map(p=>`<div class="phrase-chip" onmousedown="insertText('${p.replace(/'/g, "\\'")}')">${p}</div>`).join("");
+    phraseCategories.appendChild(d);
+  }
+  const checks = document.querySelectorAll('.review-check');
+  checks.forEach(c => c.checked = false);
+  updateTask();
+}
+
+function updateTask(){taskBox.innerHTML=tasks[styleSelect.value][taskSelect.value][1];}
+
+function insertText(t) {
+    const start = editor.selectionStart;
+    const end = editor.selectionEnd;
+    const text = editor.value;
+    editor.value = text.substring(0, start) + t + " " + text.substring(end);
+    const newPos = start + t.length + 1;
+    editor.setSelectionRange(newPos, newPos);
+    editor.focus();
+    editor.classList.add('glow-active');
+    setTimeout(() => editor.classList.remove('glow-active'), 600);
+    updateWordCount();
+}
+
+function updateWordCount(){
+    const count = editor.value.trim().split(/\s+/).filter(Boolean).length;
+    wordCount.textContent = count;
+    wordCount.className = "";
+    if (count >= 140 && count <= 190) wordCount.classList.add("count-perfect");
+    else if (count > 190) wordCount.classList.add("count-over");
+}
+
+function clearEditor(){
+    if(confirm("Are you sure you want to clear all text? This cannot be undone.")){
+        editor.value = "";
+        updateWordCount();
+    }
+}
+
+function downloadFile(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([editor.value],{type:"text/plain"}));a.download="B2_Letter_Writing.txt";a.click();}
+
+loadUI();
+renderTime();
+</script>
+
+<footer>© 2026 Letter Writing Studio. All rights reserved.</footer>
+</body>
+</html>
