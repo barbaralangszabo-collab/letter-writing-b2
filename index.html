@@ -117,6 +117,57 @@ textarea{width:100%;min-height:650px;padding:35px;font-size:1.2rem;font-family:G
 footer{text-align:center;font-size:0.8rem;color:var(--accent);opacity:0.6;margin:20px 0 30px;}
 </style>
 <style id="poc-readability">/* readable footer and small labels */footer{opacity:1!important;font-size:15px!important;color:#4a4036!important}</style>
+
+<style id="lw-upgrade">
+/* ===== layout ===== */
+.hero img{max-height:210px!important}
+.title-container{margin:6px auto 14px!important}
+main{grid-template-columns:290px minmax(0,1fr) 330px!important;gap:20px!important;max-width:1600px!important}
+@media(max-width:1200px){main{grid-template-columns:minmax(0,1fr)!important}}
+main>*{min-width:0}
+.gap{max-width:100%}.gap select,.gap input{min-width:0;max-width:calc(100vw - 110px)}
+@media(max-width:600px){.letter-sheet{padding:18px 16px}}
+@media(min-width:1201px){main>aside:last-child .card{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+aside .card{padding:16px}
+textarea{min-height:440px!important;padding:26px!important}
+.task-display-area{font-size:1.05rem!important}
+/* ===== tabs ===== */
+.lw-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.lw-tab{border:1px solid var(--border);background:#fff;color:var(--accent);padding:11px 18px;border-radius:999px;font-weight:800;font-size:.95rem;cursor:pointer;font-family:inherit}
+.lw-tab:hover{border-color:var(--gold)}
+.lw-tab.on{background:var(--ink);color:var(--gold);border-color:var(--gold)}
+.lw-panel[hidden]{display:none}
+/* ===== coloured phrase categories (app palette) ===== */
+.pc{border:1px solid var(--border);border-left:6px solid var(--c);border-radius:8px;margin-bottom:10px;background:#fff;overflow:hidden}
+.pc>summary{background:color-mix(in srgb,var(--c) 16%,#fff)!important;color:color-mix(in srgb,var(--c) 70%,#1a1a1a);font-size:1rem!important;padding:11px 14px!important}
+.pc .phrase-chip{border-left-color:var(--c)!important;margin:6px 10px!important;padding:9px 12px!important;font-size:.95rem!important}
+.pc .phrase-chip:hover{background:color-mix(in srgb,var(--c) 10%,#fff)!important}
+.c0{--c:#b8893a}.c1{--c:#7a5a2e}.c2{--c:#5f7034}.c3{--c:#8c3b3b}.c4{--c:#3f5468}
+.tp-note{font-size:.9rem;line-height:1.45;color:#4a4036;margin:0 0 10px}
+/* ===== sample letter ===== */
+.lw-modes{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;padding:9px 16px;font-weight:800;color:var(--accent);cursor:pointer;font-family:inherit;font-size:.9rem}
+.seg button.on{background:var(--ink);color:var(--gold)}
+.letter-sheet{background:#fffdf8;border:1px solid var(--border);border-radius:10px;padding:30px 34px;font-family:Georgia,serif;font-size:1.13rem;line-height:1.85;color:#2b241a;box-shadow:inset 0 0 40px rgba(197,160,89,.08)}
+.letter-sheet p{margin:0 0 14px}
+.kex{background:linear-gradient(transparent 52%,color-mix(in srgb,var(--gold) 45%,transparent) 52%);font-weight:700;color:#3b2c12;padding:0 2px;border-radius:2px}
+.lw-key{margin-top:14px;font-size:.95rem;color:#4a4036}
+.lw-key b{color:var(--accent)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:12px;background:#fff;border:1px dashed var(--gold);border-radius:10px}
+.bank span{background:color-mix(in srgb,var(--gold) 16%,#fff);border:1px solid color-mix(in srgb,var(--gold) 50%,#fff);border-radius:6px;padding:4px 10px;font-size:.92rem;font-weight:600}
+.bank span.used{opacity:.35;text-decoration:line-through}
+.gap{display:inline-flex;align-items:center;gap:4px;margin:2px 2px;vertical-align:baseline}
+.gap .gn{font:700 .7rem Inter,sans-serif;background:var(--ink);color:var(--gold);border-radius:999px;padding:1px 6px}
+.gap select,.gap input{font:inherit;font-size:1rem;padding:3px 8px;border:1.5px solid var(--border);border-radius:6px;background:#fff;max-width:100%}
+.gap.ok select,.gap.ok input{border-color:var(--success);background:#e8f3e5}
+.gap.bad select,.gap.bad input{border-color:var(--danger);background:#fbe9e9}
+.gap .fix{font:600 .85rem Inter,sans-serif;color:var(--success)}
+.lw-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.score{font-weight:800;color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--ink);color:var(--gold);padding:12px 20px;border-radius:999px;font-weight:700;opacity:0;transition:.3s;z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+</style>
 </head>
 
 <body>
@@ -143,6 +194,7 @@ This studio helps students practise writing letters and emails at <b>B2</b> leve
 <li><b>Choose Task:</b> Pick a scenario from the dropdown to display the writing prompt.</li>
 <li><b>Use Phrases:</b> Click any phrase in the bank on the right; it will be added exactly where your cursor is.</li>
 <li><b>Watch the Word Count:</b> Keep an eye on the live word count (Target: 140–190) and the built-in timer.</li>
+<li><b>Sample letter:</b> read a model answer with the key expressions highlighted, then try <b>Test mode</b> (Level 1 with a phrase box, Level 2 from memory ⭐).</li>
 <li><b>Final Check:</b> Complete the checklist before downloading your work as a .txt file.</li>
 </ul>
 </details>
@@ -201,6 +253,12 @@ This studio helps students practise writing letters and emails at <b>B2</b> leve
 </div>
 
 <div class="card">
+<div class="lw-tabs" role="tablist">
+  <button class="lw-tab on" data-tab="write" type="button">✍️ Write my letter</button>
+  <button class="lw-tab" data-tab="sample" type="button">📄 Sample letter</button>
+  <button class="lw-tab" data-tab="test" type="button">📝 Test mode</button>
+</div>
+<div class="lw-panel" id="panel-write">
 <div class="controls">
 <div>
 <span class="time-box" id="time">00:00</span>
@@ -215,7 +273,8 @@ Words: <span id="wordCount">0</span>
 </div>
 <textarea id="editor" oninput="updateWordCount()" placeholder="Start writing your letter..."></textarea>
 </div>
-
+<div class="lw-panel" id="panel-sample" hidden></div>
+</div>
 <div class="encouragement-area">
     "Precise, well-chosen words carry the strongest ideas."
 </div>
@@ -224,7 +283,10 @@ Words: <span id="wordCount">0</span>
 
 <aside>
 <div class="card">
-<h2>B2 Phrase Bank</h2>
+<h2>Useful phrases for this letter</h2>
+<p class="tp-note">Phrases for the <b>purpose</b> of this task – how to begin, what to say and how to finish. Click a phrase to add it to your letter.</p>
+<div id="taskPhrases"></div>
+<h2 style="margin-top:18px">B2 Phrase Bank</h2>
 <div id="phraseCategories"></div>
 </div>
 </aside>
@@ -276,6 +338,7 @@ informal:{
 }
 };
 
+const extras = {"formal": [{"ph": {"Opening": ["I am writing to apply for the position of…, as advertised in/on…", "I would like to be considered for…"], "Main part": ["I believe I am well suited to this role because…", "I have considerable experience in…", "I am confident that I could…", "I would be available to start…"], "Closing": ["I would welcome the opportunity to discuss my application further.", "Please find my CV attached."]}, "letter": "Dear Sir or Madam,\n\n[[I am writing to apply for the position of]] summer assistant at Lakeside Visitor Centre, [[as advertised on]] your website.\n\n[[I believe I am well suited to this role because]] I am reliable, organised and genuinely enjoy working with the public. I am currently studying tourism at college, and last summer I worked at the information desk of a local museum. As a result, [[I have considerable experience in]] answering visitors' questions, handling complaints politely and recommending activities.\n\nIn addition, I speak English, German and Hungarian fluently, which would be useful for helping international tourists. [[I am confident that I could]] make visitors feel welcome and help them make the most of their visit.\n\n[[I would be available to start]] on 20th June and could work flexible hours, including weekends.\n\n[[Please find my CV attached.]] [[I would welcome the opportunity to discuss my application further]] at an interview.\n\nYours faithfully,\nAnna Kovács"}, {"ph": {"Opening": ["I am writing to express my dissatisfaction with…", "I wish to complain about…"], "Main part": ["I was extremely disappointed to discover that…", "No explanation was given for…", "This caused me considerable inconvenience, as…"], "Closing": ["I would therefore like to request a full refund.", "In future, it would be advisable to…"]}, "letter": "Dear Sir or Madam,\n\n[[I am writing to express my dissatisfaction with]] the way the weekend photography course on 14th–15th October was handled.\n\nI booked and paid for the course six weeks in advance. However, on the Friday afternoon [[I was extremely disappointed to discover that]] it had been cancelled by email. [[No explanation was given for]] the cancellation, and when I phoned the college, the receptionist could not tell me anything either.\n\n[[This caused me considerable inconvenience, as]] I had taken a day off work and paid for a train ticket, which I was unable to use. Moreover, I had turned down another course because of this booking.\n\n[[I would therefore like to request a full refund]] of £120. [[In future, it would be advisable to]] inform participants by phone at least a week in advance and to offer them an alternative date.\n\nI look forward to receiving your response.\n\nYours faithfully,\nPéter Nagy"}, {"ph": {"Opening": ["I am writing in response to the article…, published on…", "I feel I must respond to…"], "Main part": ["I strongly disagree with the claim that…", "There is plenty of evidence that…", "A good example of this is…", "It is unfair to suggest that…"], "Closing": ["I would urge your readers to…", "I hope you will publish this letter."]}, "letter": "Dear Editor,\n\n[[I am writing in response to the article]] \"A Generation That Doesn't Care\", [[published on]] 3rd May.\n\n[[I strongly disagree with the claim that]] young people are not interested in protecting the environment. In fact, [[there is plenty of evidence that]] the opposite is true. Across the country, teenagers are organising climate marches, starting recycling schemes and changing their own habits.\n\n[[A good example of this is]] my own school. Last year, students set up a repair café where people can bring broken electrical items instead of throwing them away. So far, we have repaired over three hundred items and saved a great deal of waste. We also persuaded the canteen to stop using plastic cutlery.\n\n[[It is unfair to suggest that]] an entire generation is indifferent simply because a few individuals behave irresponsibly. [[I would urge your readers to]] visit local schools and see what young people are actually doing.\n\n[[I hope you will publish this letter.]]\n\nYours faithfully,\nDóra Szabó"}, {"ph": {"Opening": ["I am pleased to recommend… for the position of…", "I have worked closely with… for…"], "Main part": ["One of (his/her) greatest strengths is…", "(He/She) has a proven ability to…", "(He/She) is highly regarded by…"], "Closing": ["I have no doubt that (he/she) would be an asset to…", "Please do not hesitate to contact me if…"]}, "letter": "Dear Ms Hughes,\n\n[[I am pleased to recommend]] Lisa Brown [[for the position of]] team leader at your company. [[I have worked closely with]] Lisa for three years at Greenway Supermarkets, where she is currently a senior shop assistant.\n\n[[One of her greatest strengths is]] her ability to stay calm under pressure. During the busy Christmas period, she regularly organises the staff rota and solves problems quickly and fairly. She also [[has a proven ability to]] train new employees: several of the people she has trained have since been promoted.\n\nLisa communicates clearly and listens carefully to others, which means she [[is highly regarded by]] both her colleagues and our customers. She is punctual, honest and always willing to take on extra responsibility.\n\n[[I have no doubt that she would be an asset to]] your team. [[Please do not hesitate to contact me if]] you require any further information.\n\nYours sincerely,\nMark Tóth\nStore Manager"}, {"ph": {"Opening": ["I am writing regarding…, which I purchased from… on…", "I wish to draw your attention to…"], "Main part": ["Shortly after it was delivered,…", "I have already attempted to…", "Despite this,…", "I find this unacceptable, as…"], "Closing": ["I expect you to replace the item or refund the full amount.", "I trust this matter will be resolved promptly."]}, "letter": "Dear Sir or Madam,\n\n[[I am writing regarding]] a laptop (order no. 77312) [[which I purchased from]] your online store on 2nd February.\n\n[[Shortly after it was delivered,]] the laptop began to switch off without warning, sometimes several times an hour. Two weeks later, the screen started flickering and it is now almost impossible to use.\n\n[[I have already attempted to]] solve the problem with your customer support team. I sent three emails and spent over an hour on the phone, but I was simply told to restart the computer. [[Despite this,]] the fault continues, and I have lost important coursework as a result.\n\n[[I find this unacceptable, as]] the laptop was expensive and is still under guarantee. [[I expect you to replace the item or refund the full amount]] within fourteen days. I am happy to return the laptop at your expense.\n\n[[I trust this matter will be resolved promptly.]]\n\nYours faithfully,\nBence Kiss"}, {"ph": {"Opening": ["I am writing on behalf of… to enquire about…", "I understand that your trust offers…"], "Main part": ["Our building is in urgent need of…", "These repairs would make a real difference to…", "I would be grateful if you could tell me…"], "Closing": ["Thank you in advance for your assistance.", "I look forward to your reply."]}, "letter": "Dear Sir or Madam,\n\n[[I am writing on behalf of]] Northside Youth Club [[to enquire about]] the grants your trust provides for community projects. [[I understand that your trust offers]] funding to local organisations working with young people.\n\nOur club has been running for fifteen years and welcomes around sixty teenagers every week. However, [[our building is in urgent need of]] repair. The roof leaks whenever it rains, and the heating no longer works properly, so we have had to cancel several activities this winter.\n\n[[These repairs would make a real difference to]] the young people who use the club. For many of them, it is a safe place to meet friends, do homework and take part in sport and music after school.\n\n[[I would be grateful if you could tell me]] how to apply for a grant, what documents we would need to provide, and when the next deadline is.\n\n[[Thank you in advance for your assistance.]] [[I look forward to your reply.]]\n\nYours faithfully,\nGábor Horváth\nClub Coordinator"}, {"ph": {"Opening": ["Please accept this letter as formal notice of my resignation from…", "My last working day will be…"], "Main part": ["I have decided to… in order to…", "I am extremely grateful for…", "Working here has given me…"], "Closing": ["I would be glad to assist with…", "I hope we will stay in touch."]}, "letter": "Dear Mrs Clark,\n\n[[Please accept this letter as formal notice of my resignation from]] my position as weekend sales assistant. [[My last working day will be]] Sunday, 27th August.\n\nAs you know, I am starting university in September. [[I have decided to]] leave [[in order to]] focus fully on my studies, as my course will be very demanding.\n\n[[I am extremely grateful for]] the support you and the team have given me over the past two years. [[Working here has given me]] valuable experience in customer service, and I have become far more confident in dealing with difficult situations. I have particularly enjoyed helping with the seasonal displays.\n\n[[I would be glad to assist with]] training my replacement before I leave, and I am happy to work extra shifts if necessary to make the handover as smooth as possible.\n\nThank you once again for everything. [[I hope we will stay in touch.]]\n\nYours sincerely,\nEszter Molnár"}, {"ph": {"Opening": ["I am writing to apologise sincerely for…", "Please accept our sincere apologies for…"], "Main part": ["Unfortunately, the problem was caused by…", "We fully understand how…", "To prevent this from happening again, we have…"], "Closing": ["As a gesture of goodwill, we would like to offer…", "We hope you will give us the opportunity to…"]}, "letter": "Dear Mr Wilson,\n\n[[I am writing to apologise sincerely for]] the incorrect order delivered to your company's product launch on Thursday.\n\n[[Unfortunately, the problem was caused by]] an error in our warehouse, where two orders with similar reference numbers were mixed up. As a result, you received standard sandwiches instead of the vegetarian and gluten-free menu you had requested. [[We fully understand how]] embarrassing and stressful this must have been in front of your guests.\n\n[[To prevent this from happening again, we have]] introduced a second check for every order before it leaves the warehouse, and all special menus are now labelled in a different colour.\n\n[[As a gesture of goodwill, we would like to offer]] you a full refund for Thursday's order, as well as a 30% discount on your next event.\n\n[[We hope you will give us the opportunity to]] regain your trust. Please contact me directly if you have any further questions.\n\nYours sincerely,\nTom Green\nCustomer Relations Manager"}, {"ph": {"Opening": ["On behalf of…, I would like to invite you to…", "We would be delighted if you could…"], "Main part": ["The aim of the event is to…", "Your experience would be particularly valuable because…", "The talk will take place on… at…"], "Closing": ["We would be grateful if you could confirm…", "We very much hope you will be able to attend."]}, "letter": "Dear Ms Patel,\n\n[[On behalf of]] the Technology Society at Westfield College, [[I would like to invite you to]] speak at our Careers in Tech evening.\n\n[[The aim of the event is to]] give students a realistic picture of working in the technology industry and to help them plan their next steps. Many of our members are interested in starting their own businesses, so [[your experience would be particularly valuable because]] you founded a successful app company while still at university.\n\n[[We would be delighted if you could]] talk for about thirty minutes about your career path, followed by a short question-and-answer session. [[The talk will take place on]] Wednesday, 15th November, at 6 p.m. in the Main Lecture Theatre. Refreshments will be provided afterwards.\n\n[[We would be grateful if you could confirm]] whether you are available by 1st November.\n\n[[We very much hope you will be able to attend.]]\n\nYours sincerely,\nJúlia Varga\nPresident, Technology Society"}, {"ph": {"Opening": ["I am writing to express my strong opposition to…", "As a long-term resident of…"], "Main part": ["The park plays a vital role in…", "Losing it would…", "A more suitable alternative would be…"], "Closing": ["I urge the council to reconsider…", "I trust that residents' views will be taken into account."]}, "letter": "Dear Councillors,\n\n[[I am writing to express my strong opposition to]] the proposal to replace Victoria Park with a shopping centre. [[As a long-term resident of]] the area, I believe this would be a serious mistake.\n\n[[The park plays a vital role in]] the life of our community. It is used every day by families, dog walkers, joggers and elderly residents, many of whom have no garden of their own. In summer, it hosts free concerts and the local market, which bring people together.\n\n[[Losing it would]] also harm the environment. The park's old trees provide shade, clean the air and are home to many birds. Once they are cut down, they cannot be replaced.\n\n[[A more suitable alternative would be]] the empty industrial site near the station, which already has good road access and would not require the loss of any green space.\n\n[[I urge the council to reconsider]] this decision. [[I trust that residents' views will be taken into account.]]\n\nYours faithfully,\nRéka Balogh"}], "informal": [{"ph": {"Opening": ["It was great to hear that…", "I can't believe you're finally moving to…!"], "Main part": ["Don't worry about…", "If I were you, I'd look for a flat in…", "A good way to meet people is…", "I'd be happy to give you a hand with…"], "Closing": ["Just let me know if you need anything.", "Looking forward to having you around!"]}, "letter": "Hi Mark,\n\n[[It was great to hear that]] you got the job – [[I can't believe you're finally moving to]] Budapest! It's going to be brilliant having you here.\n\n[[Don't worry about]] settling in – everyone feels a bit nervous at first, but you'll soon feel at home. [[If I were you, I'd look for a flat in]] District XIII. It's close to the river, there are loads of nice cafés, and the transport links are excellent. District VIII is cheaper, but it can be quite noisy at night.\n\n[[A good way to meet people is]] to join a sports club or a language exchange. There's a really friendly running group that meets on Margaret Island every Sunday – I go myself sometimes, so I could introduce you to a few people.\n\nAlso, [[I'd be happy to give you a hand with]] the move. I can borrow my brother's van, so we could do it all in one trip.\n\n[[Just let me know if you need anything.]] [[Looking forward to having you around!]]\n\nBest,\nKati"}, {"ph": {"Opening": ["It's great that you're going to…!", "You asked me about…, so…"], "Main part": ["One place that's well worth visiting is…", "What makes it special is…", "It's a bit off the beaten track, but…", "Make sure you try…"], "Closing": ["I'm sure you'll have an amazing time.", "Let me know how it goes!"]}, "letter": "Hi Sam,\n\n[[It's great that you're going to]] Portugal! [[You asked me about]] places away from the crowds, so here are my favourites.\n\n[[One place that's well worth visiting is]] Monsaraz, a tiny village on a hill in the Alentejo region. [[What makes it special is]] the view – from the castle walls you can see a huge lake and miles of olive groves. In the evening, when the day-trippers have gone, it's incredibly peaceful.\n\nAnother gem is the Berlengas, a group of small islands off the coast. [[It's a bit off the beaten track, but]] the boat trip is worth it: the water is crystal clear and you can explore sea caves by kayak.\n\nAs for food, [[make sure you try]] bacalhau à Brás, a dish made with salt cod, eggs and potatoes. And don't leave without trying the local cheese with a glass of fresh orange juice!\n\n[[I'm sure you'll have an amazing time.]] [[Let me know how it goes!]]\n\nLove,\nLili"}, {"ph": {"Opening": ["I'm so sorry I've been out of touch for so long.", "I've got so much to tell you!"], "Main part": ["The most challenging moment was when…", "I had no idea what to do, so…", "Looking back, it was…", "Anyway, enough about me –"], "Closing": ["How are things back home?", "Can't wait to catch up properly!"]}, "letter": "Hi Emma,\n\n[[I'm so sorry I've been out of touch for so long.]] My gap year has been a whirlwind and [[I've got so much to tell you!]]\n\nI've spent the last six months travelling through South America, and it's been incredible. I've hiked in the Andes, swum with sea lions and learned to salsa (badly!).\n\n[[The most challenging moment was when]] my backpack was stolen on a night bus in Peru. I lost my passport, my bank card and my phone. [[I had no idea what to do, so]] I went straight to the police and then to the embassy. It took ten stressful days to sort everything out, but a lovely local family let me stay with them in the meantime. [[Looking back, it was]] one of the best things that happened on the trip, because I made real friends.\n\n[[Anyway, enough about me –]] [[how are things back home?]] Did you get into the university you wanted? I want to hear everything!\n\n[[Can't wait to catch up properly!]]\n\nLove,\nZsófi"}, {"ph": {"Opening": ["I just wanted to say a huge thank you for…", "It was so kind of you to…"], "Main part": ["The highlight of my stay was definitely…", "I'll always remember…", "Please pass on my thanks to…"], "Closing": ["It would be lovely if you could come and stay with me…", "Thanks again for everything!"]}, "letter": "Dear Laura,\n\n[[I just wanted to say a huge thank you for]] having me last week. [[It was so kind of you to]] invite me, and I felt completely at home from the moment I arrived.\n\n[[The highlight of my stay was definitely]] the day we cycled to the lake and had a picnic by the water. It was so peaceful, and I'd forgotten how much I love being out in the countryside. [[I'll always remember]] the evening we all sat around the fire telling stories – I haven't laughed so much in ages!\n\n[[Please pass on my thanks to]] your parents for their amazing hospitality. Your dad's homemade bread was unbelievable, and I'm still trying to recreate your mum's plum jam (without much success so far!).\n\nNow it's my turn to return the favour. [[It would be lovely if you could come and stay with me]] in the city during the autumn break. We could go to a concert and explore some of the new food markets.\n\n[[Thanks again for everything!]]\n\nLove,\nNóra"}, {"ph": {"Opening": ["I'm afraid I've got some bad news.", "I feel awful about this, but…"], "Main part": ["What happened was…", "I should have been more careful.", "I'd like to cover the cost of…"], "Closing": ["Shall we meet up to sort it out?", "Once again, I'm really sorry."]}, "letter": "Hi Dan,\n\n[[I'm afraid I've got some bad news.]] [[I feel awful about this, but]] your camera was damaged while I had it.\n\n[[What happened was]] that we were taking photos on a boat trip on the last day, and a big wave hit the side of the boat. I was holding the camera, and some seawater got into it. I dried it straight away, but now the screen doesn't turn on and the lens makes a strange noise.\n\nHonestly, [[I should have been more careful.]] I knew how much that camera meant to you, and I'm really annoyed with myself. Luckily, the memory card is fine, so all your photos are safe.\n\nOf course, [[I'd like to cover the cost of]] the repair, or buy you a new one if it can't be fixed. I've already found a repair shop near the station that gives free estimates.\n\n[[Shall we meet up to sort it out?]] I'm free on Saturday morning if that suits you.\n\n[[Once again, I'm really sorry.]]\n\nÁdám"}, {"ph": {"Opening": ["Mum mentioned that you're thinking of…", "I completely understand how you feel."], "Main part": ["I went through exactly the same thing when…", "The thing is,…", "Have you thought about…?", "Trust me, it's worth it."], "Closing": ["Don't give up just yet!", "I'm always here if you want to talk."]}, "letter": "Hi Bori,\n\n[[Mum mentioned that you're thinking of]] giving up your piano lessons. [[I completely understand how you feel.]] When something feels hard and you don't seem to be improving, it's really frustrating.\n\n[[I went through exactly the same thing when]] I started learning to play tennis. For the first year, I could hardly hit the ball over the net, and I nearly quit several times. [[The thing is,]] the difficult stage doesn't last forever. Suddenly, one day, it all started to click, and now I play in a team and love it.\n\n[[Have you thought about]] asking your teacher if you could learn some music you actually enjoy, like film soundtracks or pop songs? You could also try practising for fifteen minutes every day instead of one long session – it's much less boring and you'll notice the difference.\n\n[[Trust me, it's worth it.]] You've already come so far!\n\n[[Don't give up just yet!]] [[I'm always here if you want to talk.]]\n\nLove,\nYour big brother Ádám"}, {"ph": {"Opening": ["As you know, …'s birthday is coming up, so…", "I thought it would be fun to…"], "Main part": ["Here's the plan:", "Could you be in charge of…?", "It's absolutely essential that…"], "Closing": ["Let me know by… if you can make it.", "Whatever you do, don't say a word!"]}, "letter": "Hi everyone,\n\n[[As you know, Ella's birthday is coming up, so]] [[I thought it would be fun to]] throw her a surprise party for her 21st!\n\n[[Here's the plan:]] the party will be on Saturday 18th May at the Riverside Boathouse, which we've booked from 8 p.m. The theme is \"Hollywood glamour\", so dress to impress!\n\nWe'll need some help to make it work. Jake, [[could you be in charge of]] the music? You know her taste better than anyone. Mia has kindly offered to make the cake, and Sara and I will sort out the decorations. Could everyone else bring some snacks?\n\nElla's sister is going to bring her to the boathouse at 8.30, pretending they're going out for a quiet dinner, so please arrive by 8 at the latest. [[It's absolutely essential that]] she doesn't find out, so don't post anything online and be careful what you say in front of her!\n\n[[Let me know by]] Friday [[if you can make it.]]\n\n[[Whatever you do, don't say a word!]]\n\nLeo"}, {"ph": {"Opening": ["I was over the moon when I heard…", "Congratulations – you thoroughly deserve it!"], "Main part": ["All your hard work has really paid off.", "I'm dying to know more about…", "We have to celebrate!"], "Closing": ["Just let me know when suits you.", "Well done once again!"]}, "letter": "Hi Chris,\n\n[[I was over the moon when I heard]] your news! [[Congratulations – you thoroughly deserve it!]]\n\nI know how many applications you sent and how nervous you were before the final interview, so [[all your hard work has really paid off.]] Working for an engineering firm like that has been your dream since we were at school, hasn't it?\n\n[[I'm dying to know more about]] the job. What will you actually be doing in your first few months? Will you be based in the office, or will you get to visit building sites? And do you know who you'll be working with yet?\n\n[[We have to celebrate!]] How about dinner at that Italian place we went to after our exams? Or, if you'd prefer something more relaxed, we could get a group together for a picnic in the park on Sunday. My treat either way!\n\n[[Just let me know when suits you.]] [[Well done once again!]]\n\nBest wishes,\nMarci"}, {"ph": {"Opening": ["What a weekend!", "I'm still recovering from…"], "Main part": ["I have to admit that…", "I can see why you…, but personally I…", "The funniest moment was definitely when…"], "Closing": ["I'll send you the photos as soon as…", "We should definitely go again next year!"]}, "letter": "Hi Jess,\n\n[[What a weekend!]] [[I'm still recovering from]] all that dancing – my legs are aching!\n\nI've been thinking about our argument about the headline band. [[I have to admit that]] their light show was spectacular, and the crowd went absolutely crazy when they played their biggest hit. [[I can see why you]] loved them, [[but personally I]] found the rest of the set a bit repetitive. For me, the highlight was the small folk band we discovered on Saturday afternoon – their singer had such a powerful voice.\n\n[[The funniest moment was definitely when]] it started pouring with rain and that man in the giant banana costume tried to shelter under our tiny umbrella! I still can't stop laughing when I think about it.\n\n[[I'll send you the photos as soon as]] I've sorted through them – there are about three hundred!\n\n[[We should definitely go again next year!]]\n\nLove,\nVivi"}, {"ph": {"Opening": ["I hate to ask, but could you do me a huge favour?", "Something unexpected has come up, and…"], "Main part": ["The good news is that…", "He needs to be fed…", "Just to warn you,…", "In return, I'd love to…"], "Closing": ["I completely understand if you can't.", "I'd be so grateful."]}, "letter": "Hi Sophie,\n\n[[I hate to ask, but could you do me a huge favour?]] [[Something unexpected has come up, and]] I need to go and stay with my grandmother for a week because she's been taken into hospital. Would you be able to look after Max while I'm away?\n\n[[The good news is that]] he's very easy to look after. [[He needs to be fed]] twice a day – one cup of dry food at 8 a.m. and another at 6 p.m. He also needs two walks, ideally one long one in the morning and a shorter one in the evening. [[Just to warn you,]] he gets very excited when he sees other dogs, so keep him on the lead near the park gate!\n\nI'll leave you a key, his food and a list of the vet's details, just in case.\n\n[[In return, I'd love to]] take you out for dinner at that new Thai restaurant when I get back – my treat, of course.\n\n[[I completely understand if you can't]], but [[I'd be so grateful.]]\n\nLove,\nBea"}]};
 let seconds=0,timer=null;
 const styleSelect = document.getElementById('styleSelect');
 const taskSelect = document.getElementById('taskSelect');
@@ -296,6 +359,7 @@ function loadUI(){
   phraseCategories.innerHTML="";
   for(const cat in phrases[style]){
     const d=document.createElement("details");
+    d.className="pc c"+(Object.keys(phrases[style]).indexOf(cat)%5);
     d.innerHTML=`<summary>${cat}</summary>`+
       phrases[style][cat].map(p=>`<div class="phrase-chip" onmousedown="insertText('${p.replace(/'/g, "\\'")}')">${p}</div>`).join("");
     phraseCategories.appendChild(d);
@@ -305,9 +369,10 @@ function loadUI(){
   updateTask();
 }
 
-function updateTask(){taskBox.innerHTML=tasks[styleSelect.value][taskSelect.value][1];}
+function updateTask(){taskBox.innerHTML=tasks[styleSelect.value][taskSelect.value][1];renderTaskPhrases();lwMode='read';renderSample();}
 
 function insertText(t) {
+    if (lwTab !== "write") showTab("write");
     const start = editor.selectionStart;
     const end = editor.selectionEnd;
     const text = editor.value;
@@ -336,6 +401,76 @@ function clearEditor(){
 }
 
 function downloadFile(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([editor.value],{type:"text/plain"}));a.download="B2_Letter_Writing.txt";a.click();}
+
+
+/* ===== useful phrases for this letter, sample letter, test mode ===== */
+const cur = () => extras[styleSelect.value][+taskSelect.value];
+const escH = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function renderTaskPhrases(){
+  const box = document.getElementById('taskPhrases'); const ph = cur().ph;
+  box.innerHTML = Object.keys(ph).map((st,i)=>`<details class="pc c${[0,2,4][i]%5}" open><summary>${st}</summary>`+
+    ph[st].map(p=>`<div class="phrase-chip" data-ins="${escH(p)}">${escH(p)}</div>`).join('')+`</details>`).join('');
+  box.querySelectorAll('[data-ins]').forEach(c=>c.addEventListener('mousedown',e=>{e.preventDefault();showTab('write');insertText(c.dataset.ins.replace(/…$/,'').trim());}));
+}
+let lwMode = 'read', lwLevel = 1, lwTab = 'write';
+const STAR_KEY = 'poc-letters-' + document.title.replace(/\W+/g,'-').toLowerCase();
+let stars = {}; try { stars = JSON.parse(localStorage.getItem(STAR_KEY)||'{}')||{}; } catch(e){}
+const norm = t => String(t).toLowerCase().replace(/[’']/g,"'").replace(/[–—-]/g,' ').replace(/[.,!?;:"“”()…]/g,' ').replace(/\s+/g,' ').trim();
+function showTab(t){
+  lwTab = t;
+  document.querySelectorAll('.lw-tab').forEach(b=>b.classList.toggle('on', b.dataset.tab===t));
+  document.getElementById('panel-write').hidden = t!=='write';
+  document.getElementById('panel-sample').hidden = t==='write';
+  if (t!=='write'){ lwMode = t==='test' ? 'test' : 'read'; renderSample(); }
+}
+document.querySelectorAll('.lw-tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function letterKeys(){ return [...cur().letter.matchAll(/\[\[(.+?)\]\]/g)].map(m=>m[1]); }
+function renderSample(){
+  const P = document.getElementById('panel-sample'); if (!P) return;
+  const keyId = styleSelect.value + taskSelect.value;
+  const L = cur().letter, keys = letterKeys(), test = lwMode==='test';
+  const bankList = [...new Set(keys)].sort((a,b)=>norm(a)<norm(b)?-1:1);
+  let gi = 0;
+  const html = L.split(/\n\s*\n/).map(par=>'<p>'+escH(par).replace(/\n/g,'<br>').replace(/\[\[(.+?)\]\]/g,(m,k)=>{
+      if (!test) return `<span class="kex">${k}</span>`;
+      const i = gi++, a = k.replace(/&amp;/g,'&');
+      const ctl = lwLevel===1
+        ? `<select data-i="${i}"><option value="">— choose —</option>${bankList.map(w=>`<option>${escH(w)}</option>`).join('')}</select>`
+        : `<input data-i="${i}" autocomplete="off" spellcheck="false" size="${Math.max(10, a.length+2)}" placeholder="${escH(a.includes(' ') ? a.split(' ')[0] : a[0])}…">`;
+      return `<span class="gap" data-a="${escH(a)}"><span class="gn">${i+1}</span>${ctl}</span>`;
+    })+'</p>').join('');
+  P.innerHTML = `<div class="lw-modes">
+      <span class="seg"><button data-m="read" class="${!test?'on':''}" type="button">Read the sample</button><button data-m="test" class="${test?'on':''}" type="button">Test mode</button></span>
+      ${test?`<span class="seg"><button data-lv="1" class="${lwLevel===1?'on':''}" type="button">Level 1 · phrase box</button><button data-lv="2" class="${lwLevel===2?'on':''}" type="button">Level 2 · from memory ⭐</button></span>`:''}
+      ${stars[keyId]?'<span title="Level 2 completed">⭐ completed</span>':''}
+    </div>
+    <p class="tp-note">${test ? (lwLevel===1 ? '<b>Level 1:</b> choose the missing key expressions from the box. Then press <b>Check</b>.' : '<b>Level 2 – from memory:</b> type the missing key expressions. Only the first word (or letter) is given. Get them all right to earn a ⭐!')
+      : 'A model answer for this task. The <span class="kex">highlighted expressions</span> are the key phrases for this type of letter – notice where they go. Then try <b>Test mode</b>.'}</p>
+    ${test&&lwLevel===1?`<div class="bank" id="lwBank">${bankList.map(w=>`<span>${escH(w)}</span>`).join('')}</div>`:''}
+    <div class="letter-sheet">${html}</div>
+    ${test?`<div class="lw-actions"><button class="btn-action btn-save" id="lwCheck" type="button">CHECK</button><button class="btn-action" id="lwShow" type="button">SHOW ANSWERS</button><button class="btn-action" id="lwReset" type="button">RESET</button><span class="score" id="lwScore"></span></div>`
+          :`<div class="lw-actions"><button class="btn-action btn-save" id="lwToTest" type="button">START TEST MODE →</button><button class="btn-action" id="lwToWrite" type="button">✍️ WRITE MY OWN</button></div>`}`;
+  P.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>showTab(b.dataset.m==='test'?'test':'sample'));
+  P.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{lwLevel=+b.dataset.lv;renderSample();});
+  if (!test){ P.querySelector('#lwToTest').onclick=()=>showTab('test'); P.querySelector('#lwToWrite').onclick=()=>showTab('write'); return; }
+  const gaps = [...P.querySelectorAll('.gap')], ctl = g=>g.querySelector('select,input');
+  let shown = false;
+  const clear = g=>{ g.classList.remove('ok','bad'); const f=g.querySelector('.fix'); if (f) f.remove(); };
+  const markBank = ()=>{ const b=P.querySelector('#lwBank'); if (!b) return; const used = gaps.map(g=>norm(ctl(g).value)); b.querySelectorAll('span').forEach(sp=>sp.classList.toggle('used', used.includes(norm(sp.textContent)))); };
+  gaps.forEach(g=>ctl(g).addEventListener('input',()=>{clear(g);P.querySelector('#lwScore').textContent='';markBank();}));
+  gaps.forEach(g=>ctl(g).addEventListener('change',markBank));
+  P.querySelector('#lwCheck').onclick=()=>{
+    let ok=0; gaps.forEach(g=>{ clear(g); if (norm(ctl(g).value)===norm(g.dataset.a)){ g.classList.add('ok'); ok++; } else g.classList.add('bad'); });
+    const sc = P.querySelector('#lwScore'); sc.textContent = `${ok} / ${gaps.length} correct (${Math.round(ok*100/gaps.length)}%)`;
+    if (ok===gaps.length){
+      if (lwLevel===2 && !shown){ const first=!stars[keyId]; stars[keyId]=1; try{localStorage.setItem(STAR_KEY,JSON.stringify(stars));}catch(e){} sc.textContent += ' ⭐ Level 2 star!'; if (first) toast('⭐ Level 2 star earned for this letter!'); }
+      else if (lwLevel===1){ sc.insertAdjacentHTML('beforeend',' <button class="btn-action" id="lwL2" type="button">TRY LEVEL 2 ⭐</button>'); P.querySelector('#lwL2').onclick=()=>{lwLevel=2;renderSample();}; }
+    }
+  };
+  P.querySelector('#lwShow').onclick=()=>{ shown=true; gaps.forEach(g=>{ clear(g); const c=ctl(g); if (norm(c.value)!==norm(g.dataset.a)){ c.value=g.dataset.a; } g.classList.add('ok'); }); markBank(); P.querySelector('#lwScore').textContent='Answers shown – press Reset to try again.'; };
+  P.querySelector('#lwReset').onclick=()=>renderSample();
+}
+let toastT; function toast(m){ let t=document.getElementById('lwToast'); if(!t){t=document.createElement('div');t.id='lwToast';t.className='toast';document.body.appendChild(t);} t.textContent=m; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),2400); }
 
 loadUI();
 renderTime();
