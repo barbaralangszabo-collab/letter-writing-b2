@@ -167,6 +167,17 @@ textarea{min-height:440px!important;padding:26px!important}
 .score{font-weight:800;color:var(--accent)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--ink);color:var(--gold);padding:12px 20px;border-radius:999px;font-weight:700;opacity:0;transition:.3s;z-index:50;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%)}
+.slot{font:inherit;font-size:1rem;min-width:130px;min-height:34px;padding:3px 10px;border:1.5px dashed var(--gold);border-radius:6px;background:#fff;cursor:pointer;text-align:left;color:#2b241a;max-width:100%}
+.slot.filled{border-style:solid;font-weight:700}
+.slot.sel{outline:3px solid color-mix(in srgb,var(--gold) 60%,transparent);background:#fff8e6}
+.gap.ok .slot{border-color:var(--success);background:#e8f3e5}.gap.bad .slot{border-color:var(--danger);background:#fbe9e9}
+.bank .chip{font:600 .92rem Inter,sans-serif;background:color-mix(in srgb,var(--gold) 16%,#fff);border:1px solid color-mix(in srgb,var(--gold) 50%,#fff);border-radius:6px;padding:6px 11px;cursor:pointer;color:#2b241a}
+.bank .chip:hover{border-color:var(--gold)}.bank .chip.sel{background:var(--ink);color:var(--gold)}
+.bank .chip.used{opacity:.35;text-decoration:line-through;cursor:default}
+.tray{position:sticky;top:8px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;padding:12px;background:#fff;border:1px dashed var(--gold);border-radius:10px;min-height:56px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.tray-lab{font-weight:800;color:var(--accent)}.tray-hint{color:#6b5d48}
+.tile{font:600 1rem Georgia,serif;background:color-mix(in srgb,var(--gold) 16%,#fff);border:1px solid var(--gold);border-radius:6px;padding:6px 12px;cursor:pointer;color:#2b241a}
+.tile.used{opacity:.3;cursor:default}.tile.undo{background:#fff;font-family:Inter,sans-serif}
 </style>
 </head>
 
@@ -194,7 +205,7 @@ This studio helps students practise writing letters and emails at <b>B2</b> leve
 <li><b>Choose Task:</b> Pick a scenario from the dropdown to display the writing prompt.</li>
 <li><b>Use Phrases:</b> Click any phrase in the bank on the right; it will be added exactly where your cursor is.</li>
 <li><b>Watch the Word Count:</b> Keep an eye on the live word count (Target: 140–190) and the built-in timer.</li>
-<li><b>Sample letter:</b> read a model answer with the key expressions highlighted, then try <b>Test mode</b> (Level 1 with a phrase box, Level 2 from memory ⭐).</li>
+<li><b>Sample letter:</b> read a model answer with the key expressions highlighted, then try <b>Test mode</b> (Level 1 click &amp; place, Level 2 word order, Level 3 from memory ⭐).</li>
 <li><b>Final Check:</b> Complete the checklist before downloading your work as a .txt file.</li>
 </ul>
 </details>
@@ -425,49 +436,82 @@ function showTab(t){
 }
 document.querySelectorAll('.lw-tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 function letterKeys(){ return [...cur().letter.matchAll(/\[\[(.+?)\]\]/g)].map(m=>m[1]); }
+function shuffleNot(arr){ if (arr.length<2) return arr.slice(); let a; let n=0; do { a=arr.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} n++; } while (a.join('\u0001')===arr.join('\u0001') && n<20); return a; }
+function tilesOf(a){ const w=a.split(' '); if (w.length<=7) return w; const k=Math.ceil(w.length/3), out=[]; for(let i=0;i<w.length;i+=k) out.push(w.slice(i,i+k).join(' ')); return out; }
 function renderSample(){
   const P = document.getElementById('panel-sample'); if (!P) return;
   const keyId = styleSelect.value + taskSelect.value;
   const L = cur().letter, keys = letterKeys(), test = lwMode==='test';
-  const bankList = [...new Set(keys)].sort((a,b)=>norm(a)<norm(b)?-1:1);
+  const bankList = shuffleNot([...new Set(keys)]);
+  const lvNames = {1:'Level 1 · click & place',2:'Level 2 · word order',3:'Level 3 · from memory ⭐'};
+  const lvTips = {1:'<b>Level 1:</b> click a phrase in the box, then click the gap where it belongs. Click a filled gap to take the phrase back. Then press <b>Check</b>.',
+    2:'<b>Level 2 – word order:</b> click a gap, then click the words below in the right order to rebuild the expression (↺ starts that gap again). One-word expressions: type them in – the first letter is given.',
+    3:'<b>Level 3 – from memory:</b> type the missing key expressions. Only the first word (or letter) is given. Get them all right to earn a ⭐!'};
   let gi = 0;
   const html = L.split(/\n\s*\n/).map(par=>'<p>'+escH(par).replace(/\n/g,'<br>').replace(/\[\[(.+?)\]\]/g,(m,k)=>{
       if (!test) return `<span class="kex">${k}</span>`;
-      const i = gi++, a = k.replace(/&amp;/g,'&');
-      const ctl = lwLevel===1
-        ? `<select data-i="${i}"><option value="">— choose —</option>${bankList.map(w=>`<option>${escH(w)}</option>`).join('')}</select>`
-        : `<input data-i="${i}" autocomplete="off" spellcheck="false" size="${Math.max(10, a.length+2)}" placeholder="${escH(a.includes(' ') ? a.split(' ')[0] : a[0])}…">`;
+      const i = gi++, a = k.replace(/&amp;/g,'&'), one = !a.trim().includes(' ');
+      let ctl;
+      if (lwLevel===1) ctl = `<button type="button" class="slot" data-i="${i}">&nbsp;</button>`;
+      else if (lwLevel===2 && !one) ctl = `<button type="button" class="slot build" data-i="${i}">&nbsp;</button>`;
+      else ctl = `<input data-i="${i}" autocomplete="off" spellcheck="false" size="${Math.max(10, a.length+2)}" placeholder="${escH(lwLevel===3 && !one ? a.split(' ')[0] : a[0])}…">`;
       return `<span class="gap" data-a="${escH(a)}"><span class="gn">${i+1}</span>${ctl}</span>`;
     })+'</p>').join('');
   P.innerHTML = `<div class="lw-modes">
       <span class="seg"><button data-m="read" class="${!test?'on':''}" type="button">Read the sample</button><button data-m="test" class="${test?'on':''}" type="button">Test mode</button></span>
-      ${test?`<span class="seg"><button data-lv="1" class="${lwLevel===1?'on':''}" type="button">Level 1 · phrase box</button><button data-lv="2" class="${lwLevel===2?'on':''}" type="button">Level 2 · from memory ⭐</button></span>`:''}
-      ${stars[keyId]?'<span title="Level 2 completed">⭐ completed</span>':''}
+      ${test?`<span class="seg">${[1,2,3].map(n=>`<button data-lv="${n}" class="${lwLevel===n?'on':''}" type="button">${lvNames[n]}</button>`).join('')}</span>`:''}
+      ${stars[keyId]?'<span title="Level 3 completed">⭐ completed</span>':''}
     </div>
-    <p class="tp-note">${test ? (lwLevel===1 ? '<b>Level 1:</b> choose the missing key expressions from the box. Then press <b>Check</b>.' : '<b>Level 2 – from memory:</b> type the missing key expressions. Only the first word (or letter) is given. Get them all right to earn a ⭐!')
+    <p class="tp-note">${test ? lvTips[lwLevel]
       : 'A model answer for this task. The <span class="kex">highlighted expressions</span> are the key phrases for this type of letter – notice where they go. Then try <b>Test mode</b>.'}</p>
-    ${test&&lwLevel===1?`<div class="bank" id="lwBank">${bankList.map(w=>`<span>${escH(w)}</span>`).join('')}</div>`:''}
+    ${test&&lwLevel===1?`<div class="bank" id="lwBank">${bankList.map(w=>`<button type="button" class="chip" data-w="${escH(w)}">${escH(w)}</button>`).join('')}</div>`:''}
+    ${test&&lwLevel===2?`<div class="tray" id="lwTray"><span class="tray-hint">👆 Click a gap in the letter to start.</span></div>`:''}
     <div class="letter-sheet">${html}</div>
     ${test?`<div class="lw-actions"><button class="btn-action btn-save" id="lwCheck" type="button">CHECK</button><button class="btn-action" id="lwShow" type="button">SHOW ANSWERS</button><button class="btn-action" id="lwReset" type="button">RESET</button><span class="score" id="lwScore"></span></div>`
           :`<div class="lw-actions"><button class="btn-action btn-save" id="lwToTest" type="button">START TEST MODE →</button><button class="btn-action" id="lwToWrite" type="button">✍️ WRITE MY OWN</button></div>`}`;
   P.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>showTab(b.dataset.m==='test'?'test':'sample'));
   P.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{lwLevel=+b.dataset.lv;renderSample();});
   if (!test){ P.querySelector('#lwToTest').onclick=()=>showTab('test'); P.querySelector('#lwToWrite').onclick=()=>showTab('write'); return; }
-  const gaps = [...P.querySelectorAll('.gap')], ctl = g=>g.querySelector('select,input');
+  const gaps = [...P.querySelectorAll('.gap')], sc = P.querySelector('#lwScore');
+  const valOf = g => { const c=g.querySelector('input'); if (c) return c.value; const s=g.querySelector('.slot'); return s.dataset.v||''; };
+  const setSlot = (g,v) => { const s=g.querySelector('.slot'); s.dataset.v=v; s.innerHTML = v ? escH(v) : '&nbsp;'; s.classList.toggle('filled', !!v); };
+  const clear = g=>{ g.classList.remove('ok','bad'); };
+  const changed = () => { sc.textContent=''; gaps.forEach(clear); };
   let shown = false;
-  const clear = g=>{ g.classList.remove('ok','bad'); const f=g.querySelector('.fix'); if (f) f.remove(); };
-  const markBank = ()=>{ const b=P.querySelector('#lwBank'); if (!b) return; const used = gaps.map(g=>norm(ctl(g).value)); b.querySelectorAll('span').forEach(sp=>sp.classList.toggle('used', used.includes(norm(sp.textContent)))); };
-  gaps.forEach(g=>ctl(g).addEventListener('input',()=>{clear(g);P.querySelector('#lwScore').textContent='';markBank();}));
-  gaps.forEach(g=>ctl(g).addEventListener('change',markBank));
+  /* Level 1: click a phrase, then a gap (or a gap, then a phrase) */
+  if (lwLevel===1){
+    let pick = null, target = null;
+    const bank = P.querySelector('#lwBank');
+    const refresh = () => { const used = gaps.map(valOf); bank.querySelectorAll('.chip').forEach(c=>{ c.classList.toggle('used', used.includes(c.dataset.w)); c.classList.toggle('sel', c.dataset.w===pick); }); gaps.forEach(g=>g.querySelector('.slot').classList.toggle('sel', g===target)); };
+    const place = (g,w) => { gaps.forEach(x=>{ if (valOf(x)===w) setSlot(x,''); }); setSlot(g,w); pick=null; target=null; changed(); refresh(); };
+    bank.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ if (c.classList.contains('used')) return; if (target) place(target, c.dataset.w); else { pick = pick===c.dataset.w ? null : c.dataset.w; refresh(); } });
+    gaps.forEach(g=>g.querySelector('.slot').onclick=()=>{ if (pick) return place(g, pick); if (valOf(g)){ setSlot(g,''); changed(); target=null; refresh(); return; } target = target===g ? null : g; refresh(); });
+  }
+  /* Level 2: rebuild the expression from its words */
+  if (lwLevel===2){
+    const tray = P.querySelector('#lwTray'); let act = null;
+    const tiles = {}; gaps.forEach(g=>{ if (g.querySelector('.slot')) tiles[g.querySelector('.slot').dataset.i] = shuffleNot(tilesOf(g.dataset.a)); });
+    const drawTray = () => {
+      gaps.forEach(g=>{ const s=g.querySelector('.slot'); if (s) s.classList.toggle('sel', g===act); });
+      if (!act){ tray.innerHTML = '<span class="tray-hint">👆 Click a gap in the letter to start.</span>'; return; }
+      const i = act.querySelector('.slot').dataset.i, built = (act.querySelector('.slot').dataset.parts||'').split('\u0001').filter(Boolean).map(Number);
+      tray.innerHTML = `<span class="tray-lab">Gap ${+i+1}:</span>` + tiles[i].map((t,k)=>`<button type="button" class="tile ${built.includes(k)?'used':''}" data-k="${k}">${escH(t)}</button>`).join('') + `<button type="button" class="tile undo" title="Start this gap again">↺</button>`;
+      tray.querySelectorAll('.tile[data-k]').forEach(b=>b.onclick=()=>{ if (b.classList.contains('used')) return; const s=act.querySelector('.slot'); const parts=(s.dataset.parts||'').split('\u0001').filter(Boolean); parts.push(b.dataset.k); s.dataset.parts=parts.join('\u0001'); setSlot(act, parts.map(n=>tiles[i][+n]).join(' ')); changed(); drawTray();
+        if (parts.length===tiles[i].length){ const nx = gaps.find(g=>g.querySelector('.slot') && !valOf(g)); act = nx || null; drawTray(); } });
+      tray.querySelector('.undo').onclick=()=>{ const s=act.querySelector('.slot'); s.dataset.parts=''; setSlot(act,''); changed(); drawTray(); };
+    };
+    gaps.forEach(g=>{ const s=g.querySelector('.slot'); if (s) s.onclick=()=>{ act = g; drawTray(); }; });
+  }
+  gaps.forEach(g=>{ const c=g.querySelector('input'); if (c) c.addEventListener('input',()=>{changed();}); });
   P.querySelector('#lwCheck').onclick=()=>{
-    let ok=0; gaps.forEach(g=>{ clear(g); if (norm(ctl(g).value)===norm(g.dataset.a)){ g.classList.add('ok'); ok++; } else g.classList.add('bad'); });
-    const sc = P.querySelector('#lwScore'); sc.textContent = `${ok} / ${gaps.length} correct (${Math.round(ok*100/gaps.length)}%)`;
-    if (ok===gaps.length){
-      if (lwLevel===2 && !shown){ const first=!stars[keyId]; stars[keyId]=1; try{localStorage.setItem(STAR_KEY,JSON.stringify(stars));}catch(e){} sc.textContent += ' ⭐ Level 2 star!'; if (first) toast('⭐ Level 2 star earned for this letter!'); }
-      else if (lwLevel===1){ sc.insertAdjacentHTML('beforeend',' <button class="btn-action" id="lwL2" type="button">TRY LEVEL 2 ⭐</button>'); P.querySelector('#lwL2').onclick=()=>{lwLevel=2;renderSample();}; }
+    let ok=0; gaps.forEach(g=>{ clear(g); if (norm(valOf(g))===norm(g.dataset.a)){ g.classList.add('ok'); ok++; } else g.classList.add('bad'); });
+    sc.textContent = `${ok} / ${gaps.length} correct (${Math.round(ok*100/gaps.length)}%)`;
+    if (ok===gaps.length && !shown){
+      if (lwLevel===3){ const first=!stars[keyId]; stars[keyId]=1; try{localStorage.setItem(STAR_KEY,JSON.stringify(stars));}catch(e){} sc.textContent += ' ⭐ Level 3 star!'; if (first) toast('⭐ Star earned for this letter!'); }
+      else { sc.insertAdjacentHTML('beforeend',` <button class="btn-action" id="lwNext" type="button">TRY LEVEL ${lwLevel+1}${lwLevel===2?' ⭐':''} →</button>`); P.querySelector('#lwNext').onclick=()=>{lwLevel++;renderSample();}; }
     }
   };
-  P.querySelector('#lwShow').onclick=()=>{ shown=true; gaps.forEach(g=>{ clear(g); const c=ctl(g); if (norm(c.value)!==norm(g.dataset.a)){ c.value=g.dataset.a; } g.classList.add('ok'); }); markBank(); P.querySelector('#lwScore').textContent='Answers shown – press Reset to try again.'; };
+  P.querySelector('#lwShow').onclick=()=>{ shown=true; gaps.forEach(g=>{ clear(g); const c=g.querySelector('input'); if (c) c.value=g.dataset.a; else setSlot(g, g.dataset.a); g.classList.add('ok'); }); P.querySelectorAll('#lwBank .chip').forEach(c=>c.classList.add('used')); sc.textContent='Answers shown – press Reset to try again.'; };
   P.querySelector('#lwReset').onclick=()=>renderSample();
 }
 let toastT; function toast(m){ let t=document.getElementById('lwToast'); if(!t){t=document.createElement('div');t.id='lwToast';t.className='toast';document.body.appendChild(t);} t.textContent=m; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),2400); }
